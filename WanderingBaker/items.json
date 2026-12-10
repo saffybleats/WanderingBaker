@@ -32,7 +32,7 @@
         "shelf_life": 1,
         "type": "foundation",
         "found": "farm",
-        "rarity": 2
+        "rarity": 3
     },
 
     "egg": {
@@ -50,27 +50,44 @@
         "shelf_life": 2,
         "type": "sweet",
         "found": "forest",
-        "rarity": 2
+        "rarity": 3
     },
 
     "blueberry": {
         "name": "Blueberries",
-        "description": "A small, blue berry (who would've thought!) occasionally found throughout the orchard. ",
+        "description": "A small, slightly bitter, blue berry (who would've thought!) occasionally found throughout the orchard. ",
+        "shelf_life": 2,
+        "type": "sweet",
+        "found": "orchard",
+        "rarity": 3
+    },
+
+    "blackberry": {
+        "name": "Blackberries",
+        "description": "A small, seedy, black berry (who would've thought!) commonly found throughout the orchard. ",
         "shelf_life": 2,
         "type": "sweet",
         "found": "orchard",
         "rarity": 2
     },
 
-    "blackberry": {
-        "name": "Blackberries",
-        "description": "A small, black berry (who would've thought!) commonly found throughout the orchard. ",
+    "huckleberry": {
+        "name": "Huckleberries",
+        "description": "A small berry with a deep purple to black hue sometimes found in the forest. Similar to a blueberry, but tangier.",
         "shelf_life": 2,
         "type": "sweet",
-        "found": "orchard",
-        "rarity": 1
-    },
+        "found": "forest",
+        "rarity": 3
+    },    
 
+    "pepper": {
+        "name": "Bell Pepper",
+        "description": "A pepper shaped like a bell, ding! A savory vegetable sometimes found in the farm.",
+        "shelf_life": 2,
+        "type": "savory",
+        "found": "farm",
+        "rarity": 3
+    },    
 
     "olive": {
         "name": "Olives",
@@ -96,6 +113,6 @@
         "shelf_life": null,
         "type": "foundation",
         "found": "farm",
-        "rarity": 2
+        "rarity": 3
     }
 }
