@@ -129,11 +129,11 @@ class StorageScreen:
     def column_x(self) -> int:
         """Left edge of the right-hand column (description / options), pushed right if item names are long."""
         widest = max((font.size(f"{ITEMS[k]['name']}: {v}")[0] for k, v in self.items().items()), default=0)
-        return max(250, 50 + widest + 40)
+        return max(300, 50 + widest + 60)
  
     def draw_items(self, show_description: bool = True) -> None:
         """Draws the header, item list, pointer and (optionally) the selected item's description."""
-        line_size = font.get_linesize() + 8
+        line_size = font.get_linesize() + 16
         keys = list(self.items().keys())
         values = list(self.items().values())
  
@@ -142,7 +142,7 @@ class StorageScreen:
  
         if len(keys) == 0:
             empty_text = font.render(f"{self.title} Empty", False, "white")
-            screen.blit(empty_text, (50, 50))
+            screen.blit(empty_text, (50, 70))
             return
  
         # keeps the pointer on a real item after the last one is removed
@@ -150,29 +150,29 @@ class StorageScreen:
  
         for i in range(len(keys)):
             item_text = font.render(f"{ITEMS[keys[i]]['name']}: {values[i]}", False, "white")
-            screen.blit(item_text, (50, 50 + line_size * i))
+            screen.blit(item_text, (50, 70 + line_size * i))
  
         pointer = font.render(">", False, "white")
-        screen.blit(pointer, (20, 50 + line_size * self.item_selected))
+        screen.blit(pointer, (20, 70 + line_size * self.item_selected))
  
         # the options menu takes over this column, so the description hides while it's open
         if show_description:
             x = self.column_x()
             wrap = screen.get_width() - x - 20
             description_text = font.render(ITEMS[keys[self.item_selected]]["description"], False, "white", None, wrap)
-            screen.blit(description_text, (x, 50))
+            screen.blit(description_text, (x, 70))
  
     def draw_options(self) -> None:
         """Draws the options menu and its pointer in the right-hand column."""
-        line_size = font.get_linesize() + 10
+        line_size = font.get_linesize() + 14
         x = self.column_x()
  
         for i, option in enumerate(self.options):
             option_text = font.render(option, False, "white")
-            screen.blit(option_text, (x, 50 + line_size * i))
+            screen.blit(option_text, (x, 70 + line_size * i))
  
         pointer = font.render(">", False, "white")
-        screen.blit(pointer, (x - 30, 50 + line_size * self.option_selected))
+        screen.blit(pointer, (x - 30, 70 + line_size * self.option_selected))
  
  
  
@@ -197,8 +197,8 @@ class NotebookScreen:
     def visible_rows(self) -> int:
         """How many recipes fit above the bottom-of-screen menus."""
         line = font.get_linesize()
-        limit = screen.get_height() - 10 - line - 3 * (line + 4) - 10
-        return max(1, (limit - 50) // (line + 8))
+        limit = screen.get_height() - 10 - line - 3 * (line + 8) - 10
+        return max(1, (limit - 70) // (line + 16))
  
     def keep_selection_visible(self) -> None:
         rows = self.visible_rows()
@@ -229,26 +229,26 @@ class NotebookScreen:
  
         if not names:
             empty_text = font.render(f"{self.title} Empty", False, "white")
-            screen.blit(empty_text, (50, 50))
+            screen.blit(empty_text, (50, 70))
             return
  
         self.item_selected = min(self.item_selected, len(names) - 1)
         self.keep_selection_visible()
  
         rows = self.visible_rows()
-        line_size = font.get_linesize() + 8
+        line_size = font.get_linesize() + 16
         max_width = screen.get_width() - 70
  
         for row, name in enumerate(names[self.scroll:self.scroll + rows]):
-            screen.blit(font.render(fit_text(name.title(), max_width), False, "white"), (50, 50 + line_size * row))
+            screen.blit(font.render(fit_text(name.title(), max_width), False, "white"), (50, 70 + line_size * row))
  
         pointer = font.render(">", False, "white")
-        screen.blit(pointer, (20, 50 + line_size * (self.item_selected - self.scroll)))
+        screen.blit(pointer, (20, 70 + line_size * (self.item_selected - self.scroll)))
  
         if self.scroll > 0:  # more recipes above
             screen.blit(font.render("^", False, "white"), (20, 15))
         if self.scroll + rows < len(names):  # more recipes below
-            screen.blit(font.render("v", False, "white"), (20, 50 + line_size * rows))
+            screen.blit(font.render("v", False, "white"), (20, 70 + line_size * rows))
  
  
 class IntroScreen:
@@ -294,7 +294,7 @@ class IntroScreen:
  
     def draw(self) -> None:
         remaining = self.chars_shown()
-        line_size = font.get_linesize() + 6
+        line_size = font.get_linesize() + 12
         y = 40
         for line in self.lines():
             if remaining <= 0:
@@ -376,7 +376,7 @@ class ForageHaul:
         return None
  
     def draw(self) -> None:
-        line_size = font.get_linesize() + 8
+        line_size = font.get_linesize() + 16
         header = font.render("Satchel full! Keep or toss:", False, "white")
         screen.blit(header, (190, 15))
  
@@ -385,14 +385,14 @@ class ForageHaul:
         for i, name in enumerate(names):
             text = font.render(f"{ITEMS[name]['name']}: {self.items[name]}", False, "white")
             widest = max(widest, text.get_width())
-            screen.blit(text, (50, 50 + line_size * i))
-        screen.blit(font.render(">", False, "white"), (20, 50 + line_size * self.item_selected))
+            screen.blit(text, (50, 70 + line_size * i))
+        screen.blit(font.render(">", False, "white"), (20, 70 + line_size * self.item_selected))
  
         if self.choosing:
-            x = max(250, 50 + widest + 40)
+            x = max(300, 50 + widest + 60)
             for i, option in enumerate(self.OPTIONS):
-                screen.blit(font.render(option, False, "white"), (x, 50 + (line_size + 2) * i))
-            screen.blit(font.render(">", False, "white"), (x - 30, 50 + (line_size + 2) * self.option_selected))
+                screen.blit(font.render(option, False, "white"), (x, 70 + (line_size + 2) * i))
+            screen.blit(font.render(">", False, "white"), (x - 30, 70 + (line_size + 2) * self.option_selected))
  
  
 class Character:
@@ -518,7 +518,7 @@ class Scene:
     def draw_scene(self) -> None:
         """Draws and displays the options corresponding to the current scene"""
         centered = self.name == "title"  # the title screen centers its menu under the title
-        top = 100
+        top = 120
  
         if centered:
             title = title_font.render("The Wandering Baker", False, "white")
@@ -534,7 +534,7 @@ class Scene:
         if not menu:
             return
  
-        line_size = font.get_linesize() + 20
+        line_size = font.get_linesize() + 24
         xs = []
  
         for i, label in enumerate(menu):
@@ -548,7 +548,7 @@ class Scene:
  
  
 class Recipe:
-
+ 
     def __init__(self, ingredients: dict):
         self.ingredients = dict(ingredients)
         self.name = self.get_name()
@@ -561,17 +561,17 @@ class Recipe:
         """Creates a name for the recipe based on the given combination of ingredients"""
         if "crabapple" in self.ingredients and "honey" not in self.ingredients:
             return False
-
+ 
         foundational_vals = {item: qty for item, qty in self.ingredients.items()
             if ITEMS[item]["type"] == "foundation"}
         
         flavor_vals = {item: qty for item, qty in self.ingredients.items()
             if ITEMS[item]["type"] != "foundation"}
-
+ 
         flavor_val_flavors = []
         for item in flavor_vals:
             flavor_val_flavors.append(ITEMS[item]["type"])
-
+ 
         if "sweet" in flavor_val_flavors and "savory" in flavor_val_flavors:
             return False
  
@@ -634,10 +634,10 @@ def wrap_text(text: str, max_width: int) -> list[str]:
     return lines
  
  
-def add_what_fits(player, item: str, quantity: int) -> int:
-    """Adds as many of an item to the satchel as will fit. Returns how many went in."""
+def add_what_fits(player, item: str, quantity: int, destination: str = "inventory") -> int:
+    """Adds as many of an item to a container (the satchel by default) as will fit. Returns how many went in."""
     for amount in range(quantity, 0, -1):
-        if player.edit_inventory((item, amount)):
+        if player.edit_inventory((item, amount), destination):
             return amount
     return 0
  
@@ -731,7 +731,7 @@ def screen_menu_lines(scene) -> list[str]:
 def draw_screen_menu(scene) -> None:
     """Draws the always-visible list of screen hotkeys in the bottom-right corner."""
     lines = screen_menu_lines(scene)
-    step = font.get_linesize() + 4
+    step = font.get_linesize() + 8
  
     for i, text in enumerate(reversed(lines)):  # bottom-up so the list ends at the corner
         surface = font.render(text, False, "white")
@@ -758,7 +758,7 @@ def draw_bake_info(player, message: str, scene) -> None:
         surface = font.render(text, False, "white", None, left_width)
         y -= surface.get_height()
         screen.blit(surface, (20, y))
-        y -= 6
+        y -= 12
  
  
 def location_rng(location_choice: int) -> list[tuple[str, int]]:
@@ -808,7 +808,7 @@ def location_rng(location_choice: int) -> list[tuple[str, int]]:
 if __name__ == "__main__":
  
     pygame.init()
-    screen = pygame.display.set_mode((640, 480))
+    screen = pygame.display.set_mode((800, 600))
     clock = pygame.time.Clock()
  
     try:
@@ -836,9 +836,6 @@ if __name__ == "__main__":
                "notebook": notebook_ui}
     intro = IntroScreen(INTRO_SEGMENTS)
     haul = ForageHaul()
-
-    player.edit_inventory(("acorn_flour", 2), "cabinet") #Starts with
-    player.edit_inventory(("egg", 2), "refrigerator") #Starts with
  
     # a scene where the screen can't be closed always starts with the inventory showing
     current_screen = None if scene.closable else inventory_ui
@@ -891,15 +888,18 @@ if __name__ == "__main__":
                         if choice is not None:  # only when Right was pressed
                             label = current_screen.options[choice]
                             source = current_screen.container
-                            sound = "ui_advance" 
+                            sound = "ui_advance"  # swapped below if the action fails or deserves its own sound
  
                             if label in ("Drop", "Trash"):
-                                player.edit_inventory((chosen_item, -1), source)
+                                # throw away the whole stack
+                                player.edit_inventory((chosen_item, -current_screen.items()[chosen_item]), source)
  
                             elif label in MOVES:
-                                # add first, remove only if it fit
-                                if player.edit_inventory((chosen_item, 1), MOVES[label]):
-                                    player.edit_inventory((chosen_item, -1), source)
+                                # move the whole stack, or as much of it as the destination can fit
+                                amount = current_screen.items()[chosen_item]
+                                moved = add_what_fits(player, chosen_item, amount, MOVES[label])
+                                if moved:
+                                    player.edit_inventory((chosen_item, -moved), source)
                                 else:
                                     sound = "invalid"
  
@@ -977,3 +977,4 @@ if __name__ == "__main__":
         clock.tick(60)
  
     pygame.quit()
+ 
