@@ -44,6 +44,74 @@
         "acorn_flour": 1,
         "egg": 1,
         "honey": 1
-    }
+    },
 
+    "shortbread": {
+        "acorn_flour": 1,
+        "butter": 2,
+        "honey": 1
+    },
+
+    "biscuit": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "butter": 1
+    },
+
+    "scone": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "butter": 1,
+        "honey": 1
+    },
+
+    "muffin": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "butter": 1,
+        "egg": 1
+    },
+
+    "cookie": {
+        "acorn_flour": 1,
+        "butter": 1,
+        "egg": 1,
+        "honey": 1
+    },
+
+    "crepe": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "egg": 1
+    },
+
+    "brioche": {
+        "acorn_flour": 1,
+        "butter": 2,
+        "egg": 2
+    },
+
+    "challah": {
+        "acorn_flour": 1,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "cream puff": {
+        "acorn_flour": 1,
+        "butter": 1,
+        "egg": 2
+    },
+
+    "custard": {
+        "milk": 2,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "pudding": {
+        "milk": 1,
+        "egg": 1,
+        "honey": 1
+    }
 }
