@@ -1,0 +1,17 @@
+name: Build Windows exe
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pygame-ce pyinstaller
+      - run: pyinstaller --onefile --windowed --name TheWanderingBaker --add-data "items.json;." --add-data "baked_items.json;." --add-data "fonts;fonts" --add-data "SFX;SFX" game_logic.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TheWanderingBaker-windows
+          path: dist/TheWanderingBaker.exe
