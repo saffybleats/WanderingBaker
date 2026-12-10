@@ -4,6 +4,9 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: "WanderingBaker"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,4 +17,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: TheWanderingBaker-windows
-          path: dist/TheWanderingBaker.exe
+          path: "WanderingBaker/dist/TheWanderingBaker.exe"
