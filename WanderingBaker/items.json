@@ -1,0 +1,101 @@
+{
+    "acorn": {
+        "name": "Acorn",
+        "description": "A small, hard nut found in trees and on the forest floor. They are bitter while raw, but assume a woody, sweet taste when baked. Three acorns can be ground into a bag of acorn flour.",
+        "shelf_life": null,
+        "type": "neutral",
+        "found": "forest",
+        "rarity": 1
+    },
+    
+    "acorn_flour": {
+        "name": "Acorn Flour",
+        "description": "A fine powdered substance made from grinding acorns. A vital base for all recipes.",
+        "shelf_life": null,
+        "type": "foundation",
+        "found": null,
+        "rarity": null
+    },
+
+    "butter": {
+        "name": "Butter",
+        "description": "A stick of farm fresh butter. Adds richness to recipes. ",
+        "shelf_life": 1,
+        "type": "foundation",
+        "found": "farm",
+        "rarity": 3
+    },
+
+    "milk": {
+        "name": "Milk",
+        "description": "A container of cold, fresh, pasturized milk. Adds richness and tenderness to recipes. ",
+        "shelf_life": 1,
+        "type": "foundation",
+        "found": "farm",
+        "rarity": 2
+    },
+
+    "egg": {
+        "name": "Egg",
+        "description": "A chicken's egg. Necessary to thicken recipes.",
+        "shelf_life": 1,
+        "type": "foundation",
+        "found": "farm",
+        "rarity": 2
+    },
+
+    "raspberry": {
+        "name": "Raspberries",
+        "description": "A small, pink berry found scattered throughout the forest. Adds sweetness and a unique flavor to recipes. ",
+        "shelf_life": 2,
+        "type": "sweet",
+        "found": "forest",
+        "rarity": 2
+    },
+
+    "blueberry": {
+        "name": "Blueberries",
+        "description": "A small, blue berry (who would've thought!) occasionally found throughout the orchard. ",
+        "shelf_life": 2,
+        "type": "sweet",
+        "found": "orchard",
+        "rarity": 2
+    },
+
+    "blackberry": {
+        "name": "Blackberries",
+        "description": "A small, black berry (who would've thought!) commonly found throughout the orchard. ",
+        "shelf_life": 2,
+        "type": "sweet",
+        "found": "orchard",
+        "rarity": 1
+    },
+
+
+    "olive": {
+        "name": "Olives",
+        "description": "A small pitted fruit seldom found growing deep in the orchard branches. Their unique taste is a perfect addition to breads.",
+        "shelf_life": null,
+        "type": "savory",
+        "found": "orchard",
+        "rarity": 4
+    },
+
+    "crabapple": {
+        "name": "Crabapple",
+        "description": "A small apple species rarely found in trees throughout the forest. They're often very sour, so adding extra sweetness is necessary to bring out its floral notes.",
+        "shelf_life": null,
+        "type": "sweet",
+        "found": "forest",
+        "rarity": 4
+    },
+
+    "honey": {
+        "name": "Honey",
+        "description": "Golden honey straight from the hive. A common sweetener for recipes.",
+        "shelf_life": null,
+        "type": "foundation",
+        "found": "farm",
+        "rarity": 2
+    }
+}

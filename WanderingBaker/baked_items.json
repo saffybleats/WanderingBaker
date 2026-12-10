@@ -1,0 +1,49 @@
+{
+    "white bread": {
+        "acorn_flour": 1,
+        "egg": 2
+    },
+
+    "cake": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "butter": 1,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "pound cake": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "butter": 1,
+        "egg": 1,
+        "honey": 1
+    },
+
+    "sponge cake": {
+        "acorn_flour": 1,
+        "milk": 1,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "flan": {
+        "milk": 1,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "souffle": {
+        "acorn_flour": 1,
+        "butter": 2,
+        "egg": 2,
+        "honey": 1
+    },
+
+    "sweet bread": {
+        "acorn_flour": 1,
+        "egg": 1,
+        "honey": 1
+    }
+
+}
